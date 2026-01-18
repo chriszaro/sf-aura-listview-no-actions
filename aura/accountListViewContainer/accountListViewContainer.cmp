@@ -1,0 +1,38 @@
+<aura:component implements="flexipage:availableForAllPageTypes,force:appHostable"
+                access="global"
+                controller="AccountListViewController">
+    
+    <aura:attribute name="listViews" type="List" />
+    <aura:attribute name="selectedListView" type="String" />
+    <aura:attribute name="showListView" type="Boolean" default="false" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+    <lightning:card title="Account List Views" iconName="standard:account">
+        <div class="slds-p-around_medium">
+
+            <!-- ComboBox -->
+            <lightning:select label="Select Account List View"
+                              name="accountListView"
+                              value="{!v.selectedListView}"
+                              onchange="{!c.handleListViewChange}">
+                <aura:iteration items="{!v.listViews}" var="lv">
+                    <option value="{!lv.DeveloperName}">{!lv.Name}</option>
+                </aura:iteration>
+            </lightning:select>
+
+            <!-- Render selected list view -->
+            <aura:if isTrue="{!v.showListView}">
+                <div class="slds-m-top_medium">
+                    <lightning:listView 
+                        objectApiName="Account"
+                        listName="{!v.selectedListView}"
+                        rows="50"
+                        showActionBar="true"
+                        showRowLevelActions="false"
+                        enableInlineEdit="true" />
+                </div>
+            </aura:if>
+        </div>
+    </lightning:card>
+</aura:component>
